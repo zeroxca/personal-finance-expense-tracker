@@ -1,0 +1,8 @@
+<svg width="180" height="36" viewBox="0 0 180 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="36" height="36" rx="9" fill="#1E293B"/>
+  <path d="M9 24V20M15 24V15M21 24V17M27 24V11" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="27" cy="11" r="2" fill="#4ADE80"/>
+  <text x="46" y="20" fill="#1E293B" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="700" letter-spacing="-0.02em">FinSight</text>
+  <text x="112" y="20" fill="#16A34A" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="700" letter-spacing="-0.02em">AI</text>
+  <text x="46" y="31" fill="#64748B" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.02em">Finance Intelligence</text>
+</svg>

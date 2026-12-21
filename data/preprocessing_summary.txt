@@ -1,0 +1,26 @@
+FINSIGHT AI - PREPROCESSING SUMMARY
+
+original_rows: 277
+original_columns: 11
+cleaned_rows: 277
+cleaned_columns: 8
+exact_duplicate_rows: 0
+empty_columns_removed: Subcategory, Note.1
+missing_descriptions_filled: 4
+date_start: 2021-11-21T13:30:00
+date_end: 2022-03-02T10:11:00
+expense_transactions: 231
+income_transactions: 46
+income_total_inr: 54754.0
+expense_total_inr: 59024.0
+net_inr: -4270.0
+currencies: INR, USD
+
+Notes:
+- The original CSV was not modified.
+- Three fully empty columns were removed.
+- Account.1 was removed only after verifying it exactly duplicates Amount.
+- Four missing descriptions were retained as 'Unspecified'.
+- Amount preserves the transaction's original currency value.
+- INR preserves the dataset's INR-denominated/converted value.
+- No rows were removed; no exact duplicate rows were found.

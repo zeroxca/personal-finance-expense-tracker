@@ -1,0 +1,13 @@
+[theme]
+base = "light"
+primaryColor = "#16A34A"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1E293B"
+font = "sans serif"
+
+[client]
+# Must stay true so st.navigation() renders all 6 sidebar links.
+# (Calling st.navigation() in main.py automatically overrides legacy pages/ discovery.)
+showSidebarNavigation = true
+toolbarMode = "minimal"

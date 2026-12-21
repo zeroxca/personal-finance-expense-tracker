@@ -1,0 +1,12 @@
+# FinSight AI - Core Dependencies
+# Install with: pip install -r requirements.txt
+
+streamlit>=1.36.0
+pandas>=2.2.0
+numpy>=1.26.0
+scikit-learn>=1.5.0
+plotly>=5.22.0
+joblib>=1.4.0
+
+# AI Financial Assistant (Gemini API integration)
+google-genai>=1.0.0

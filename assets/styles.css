@@ -1,0 +1,467 @@
+/* FinSight AI — Minimalist Fintech Theme
+ * Palette:
+ *   Background:   #F8FAFC (slate-50)
+ *   Card surface: #FFFFFF
+ *   Border:       #E2E8F0 (slate-200)
+ *   Primary Navy: #1E293B (slate-800)
+ *   Muted Text:   #64748B (slate-500)
+ *   Subtle Text:  #94A3B8 (slate-400)
+ *   Accent Green: #16A34A (green-600)
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --fs-bg: #F8FAFC;
+    --fs-surface: #FFFFFF;
+    --fs-border: #E2E8F0;
+    --fs-border-strong: #CBD5E1;
+    --fs-navy: #1E293B;
+    --fs-navy-soft: #334155;
+    --fs-muted: #64748B;
+    --fs-subtle: #94A3B8;
+    --fs-green: #16A34A;
+    --fs-green-bg: #F0FDF4;
+    --fs-green-border: #BBF7D0;
+    --fs-amber: #D97706;
+    --fs-amber-bg: #FFFBEB;
+    --fs-amber-border: #FDE68A;
+    --fs-radius: 12px;
+    --fs-radius-sm: 8px;
+}
+
+/* Global typography & canvas */
+html, body, [class*="css"] {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--fs-navy);
+}
+
+.stApp {
+    background-color: var(--fs-bg);
+}
+
+/* Constrain content width & leave room below Streamlit's top bar */
+.block-container {
+    max-width: 1220px;
+    padding-top: 3.75rem !important;
+    padding-bottom: 3rem;
+}
+
+/* Crisp logo sizing in sidebar */
+[data-testid="stLogo"] {
+    height: 2rem !important;
+    width: auto !important;
+    max-width: 100% !important;
+}
+
+/* Subtle header & hide default footer */
+header[data-testid="stHeader"] {
+    background-color: rgba(248, 250, 252, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+footer {
+    visibility: hidden;
+}
+
+/* Sidebar styling */
+section[data-testid="stSidebar"] {
+    background-color: var(--fs-surface);
+    border-right: 1px solid var(--fs-border);
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"] {
+    border-radius: var(--fs-radius-sm);
+    margin: 2px 8px;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--fs-navy-soft);
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"]:hover {
+    background-color: var(--fs-bg);
+    color: var(--fs-navy);
+}
+
+section[data-testid="stSidebar"] [data-testid="stSidebarNavLink"][aria-current="page"] {
+    background-color: var(--fs-green-bg);
+    color: var(--fs-green);
+    font-weight: 600;
+}
+
+.fs-sidebar-footer {
+    margin-top: 1.5rem;
+    padding: 0.85rem;
+    border: 1px solid var(--fs-border);
+    border-radius: var(--fs-radius-sm);
+    background-color: var(--fs-bg);
+    font-size: 0.78rem;
+    color: var(--fs-muted);
+    line-height: 1.45;
+}
+
+.fs-sidebar-footer-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--fs-navy);
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.fs-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background-color: var(--fs-amber);
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.fs-status-dot--ok {
+    background-color: var(--fs-green);
+}
+
+/* Page Header */
+.fs-page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.15rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--fs-border);
+    flex-wrap: wrap;
+}
+
+.fs-page-header-left {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.fs-page-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background-color: var(--fs-surface);
+    border: 1px solid var(--fs-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fs-navy);
+    flex-shrink: 0;
+}
+
+div[data-testid="stMarkdownContainer"] h1.fs-page-title,
+.fs-page-title {
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.025em !important;
+    color: var(--fs-navy) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.25 !important;
+}
+
+div[data-testid="stMarkdownContainer"] p.fs-page-subtitle,
+.fs-page-subtitle {
+    font-size: 0.9rem !important;
+    color: var(--fs-muted) !important;
+    margin: 0.2rem 0 0 0 !important;
+    line-height: 1.4 !important;
+}
+
+/* Badges */
+.fs-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid var(--fs-border);
+    background-color: var(--fs-surface);
+    color: var(--fs-navy-soft);
+    white-space: nowrap;
+}
+
+.fs-badge--green {
+    background-color: var(--fs-green-bg);
+    border-color: var(--fs-green-border);
+    color: var(--fs-green);
+}
+
+.fs-badge--amber {
+    background-color: var(--fs-amber-bg);
+    border-color: var(--fs-amber-border);
+    color: var(--fs-amber);
+}
+
+.fs-badge--red {
+    background-color: #FEF2F2;
+    border-color: #FECACA;
+    color: #DC2626;
+}
+
+/* Budget utilization cards & progress bar */
+.fs-budget-card {
+    background-color: var(--fs-surface);
+    border: 1px solid var(--fs-border);
+    border-radius: var(--fs-radius);
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.75rem;
+}
+
+.fs-budget-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.fs-budget-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--fs-navy);
+}
+
+.fs-budget-stats {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--fs-muted);
+    margin-bottom: 0.45rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.fs-progress-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background-color: #F1F5F9;
+    overflow: hidden;
+}
+
+.fs-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 180ms ease;
+}
+
+.fs-progress-fill--ok {
+    background-color: var(--fs-green);
+}
+
+.fs-progress-fill--warning {
+    background-color: var(--fs-amber);
+}
+
+.fs-progress-fill--exceeded {
+    background-color: #DC2626;
+}
+
+/* Generic Fintech Card */
+.fs-card {
+    background-color: var(--fs-surface);
+    border: 1px solid var(--fs-border);
+    border-radius: var(--fs-radius);
+    padding: 1.15rem 1.25rem;
+    height: 100%;
+    transition: border-color 140ms ease;
+}
+
+.fs-card:hover {
+    border-color: var(--fs-border-strong);
+}
+
+.fs-card-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--fs-muted);
+    margin-bottom: 0.55rem;
+}
+
+.fs-card-label svg {
+    color: var(--fs-subtle);
+}
+
+.fs-card-value {
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--fs-navy);
+    line-height: 1.2;
+}
+
+.fs-card-meta {
+    font-size: 0.78rem;
+    color: var(--fs-subtle);
+    margin-top: 0.35rem;
+}
+
+/* Empty State Card */
+.fs-empty-state {
+    background-color: var(--fs-surface);
+    border: 1px dashed var(--fs-border-strong);
+    border-radius: var(--fs-radius);
+    padding: 2.1rem 1.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+}
+
+.fs-empty-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background-color: var(--fs-bg);
+    border: 1px solid var(--fs-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fs-muted);
+    margin-bottom: 0.25rem;
+}
+
+.fs-empty-title {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--fs-navy);
+    margin: 0;
+}
+
+.fs-empty-desc {
+    font-size: 0.86rem;
+    color: var(--fs-muted);
+    max-width: 440px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.fs-empty-hint {
+    margin-top: 0.35rem;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--fs-navy-soft);
+    background-color: var(--fs-bg);
+    border: 1px solid var(--fs-border);
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+}
+
+/* Section Heading — high specificity overrides Streamlit's default h2 sizing */
+div[data-testid="stMarkdownContainer"] h2.fs-section-title,
+.fs-section-title {
+    font-size: 0.98rem !important;
+    font-weight: 600 !important;
+    color: var(--fs-navy) !important;
+    margin: 1.35rem 0 0.65rem 0 !important;
+    padding: 0 !important;
+    letter-spacing: -0.01em !important;
+    line-height: 1.35 !important;
+}
+
+/* Info / Feature List Rows */
+.fs-list-card {
+    background-color: var(--fs-surface);
+    border: 1px solid var(--fs-border);
+    border-radius: var(--fs-radius);
+    overflow: hidden;
+}
+
+.fs-list-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid var(--fs-border);
+    font-size: 0.88rem;
+}
+
+.fs-list-row:last-child {
+    border-bottom: none;
+}
+
+.fs-list-row-title {
+    font-weight: 600;
+    color: var(--fs-navy);
+}
+
+.fs-list-row-desc {
+    font-size: 0.81rem;
+    color: var(--fs-muted);
+    margin-top: 0.15rem;
+}
+
+/* Forms & bordered containers match card aesthetic */
+[data-testid="stForm"],
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: var(--fs-surface);
+    border-color: var(--fs-border) !important;
+    border-radius: var(--fs-radius) !important;
+}
+
+/* Refined primary button (navy fintech look) */
+.stButton > button[kind="primary"],
+.stFormSubmitButton > button[kind="primary"] {
+    background-color: var(--fs-navy);
+    border-color: var(--fs-navy);
+    color: #FFFFFF;
+    border-radius: var(--fs-radius-sm);
+    font-weight: 500;
+    transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.stButton > button[kind="primary"]:hover,
+.stFormSubmitButton > button[kind="primary"]:hover {
+    background-color: #0F172A;
+    border-color: #0F172A;
+}
+
+.stButton > button[kind="secondary"],
+.stFormSubmitButton > button[kind="secondary"] {
+    border-color: var(--fs-border-strong);
+    color: var(--fs-navy);
+    border-radius: var(--fs-radius-sm);
+    font-weight: 500;
+}
+
+/* Clean minimal tabs */
+button[data-baseweb="tab"] {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--fs-muted);
+}
+
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: var(--fs-navy);
+    font-weight: 600;
+}
+
+/* Responsive tweaks for smaller screens */
+@media (max-width: 768px) {
+    .block-container {
+        padding-top: 1.25rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .fs-page-title {
+        font-size: 1.25rem;
+    }
+}

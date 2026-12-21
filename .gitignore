@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Environment & secrets (never commit API keys)
+.env
+.streamlit/secrets.toml
+
+# Local SQLite database & generated artifacts
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+trained_models/*.joblib
+trained_models/*.pkl
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
